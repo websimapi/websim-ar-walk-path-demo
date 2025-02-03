@@ -16,8 +16,16 @@
   <!-- Minimap Container -->
   <div id="minimap">
     <svg id="minimap-svg" width="300" height="300">
-      <!-- Background grid -->
-      <rect x="0" y="0" width="300" height="300" fill="#f0f0f0" stroke="#cccccc" stroke-width="1"></rect>
+      <!-- Define a subtle grid pattern to mimic a Google Maps-like background -->
+      <defs>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M20 0 L0 0 L0 20" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <!-- Background using the grid pattern -->
+      <rect x="0" y="0" width="300" height="300" fill="url(#grid)"></rect>
+      <!-- Overlay a semi-transparent white layer to simulate Google Maps light theme -->
+      <rect x="0" y="0" width="300" height="300" fill="rgba(255,255,255,0.8)"></rect>
       <!-- Path polyline -->
       <polyline id="minimap-line" fill="none" stroke="#0077ff" stroke-width="3"></polyline>
       <!-- Cardinal directions -->

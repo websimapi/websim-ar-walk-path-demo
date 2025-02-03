@@ -35,9 +35,11 @@ window.onload = () => {
       walkedPathEl.line.geometry.attributes.position.needsUpdate = true;
     } else {
       // Create line material and geometry from the points
-      const material = new THREE.LineBasicMaterial({ color: 0x00ff00, linewidth: 4 });
+      const material = new THREE.LineBasicMaterial({ color: 0x00ff00 });
       const geometry = new THREE.BufferGeometry().setFromPoints(pathPoints);
       const line = new THREE.Line(geometry, material);
+      // Ensure the trail sits just above the ground slightly to avoid z-fighting
+      line.position.y = 0.02;
       walkedPathEl.setObject3D('line', line);
       walkedPathEl.line = line; // store reference for updates
     }
@@ -84,7 +86,7 @@ window.onload = () => {
     }
   });
 
-  // Advanced: Add a THREE.GridHelper to visualize the ground when the phone looks down.
+  // Add a grid helper to visualize the ground when the phone looks down.
   function addGridHelper() {
     // Create a grid helper (size 200 units with 20 divisions)
     const gridHelper = new THREE.GridHelper(200, 20, 0x888888, 0x444444);
@@ -93,4 +95,18 @@ window.onload = () => {
   }
   
   addGridHelper();
+
+  // Device orientation listener to adjust visibility of the AR path trail.
+  // When the device is tilted downward (beta > 50°), show the trail.
+  window.addEventListener("deviceorientation", (event) => {
+    // event.beta is the pitch angle in degrees.
+    // When beta is close to 90, the device is pointed straight down.
+    if (walkedPathEl.object3D) {
+      if (event.beta > 50) {
+        walkedPathEl.object3D.visible = true;
+      } else {
+        walkedPathEl.object3D.visible = false;
+      }
+    }
+  });
 };
