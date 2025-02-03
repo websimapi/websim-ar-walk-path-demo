@@ -13,19 +13,15 @@
   <script src="https://unpkg.com/aframe-look-at-component@0.8.0/dist/aframe-look-at-component.min.js"></script>
 </head>
 <body>
-  <!-- Overlay with instructions and device status -->
+  <!-- Condensed logs container -->
   <div id="overlay">
-    <p>
-      Please ensure your device has location and orientation enabled.<br>
-      Look down to reveal your walked path in augmented reality.
-    </p>
-    <div id="device-status">Initializing device sensors…</div>
+    <div id="log-title">Device Logs:</div>
+    <div id="device-status">Initializing sensors...</div>
   </div>
   
-  <!-- Minimap Container (based on websim.ai mini map example) -->
+  <!-- Minimap Container -->
   <div id="minimap">
     <svg id="minimap-svg" width="300" height="300" viewBox="0 0 300 300">
-      <!-- Background resembling Google Maps light theme -->
       <defs>
         <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M20 0 L0 0 L0 20" fill="none" stroke="#ffffff" stroke-width="0.5"/>
@@ -34,9 +30,7 @@
       <rect x="0" y="0" width="300" height="300" fill="#e5e3df"></rect>
       <rect x="0" y="0" width="300" height="300" fill="url(#grid)"></rect>
       <rect x="0" y="0" width="300" height="300" fill="rgba(255,255,255,0.6)"></rect>
-      <!-- Polyline to show the path trail -->
       <polyline id="minimap-line" fill="none" stroke="#0077ff" stroke-width="3"></polyline>
-      <!-- Cardinal directions -->
       <text x="150" y="20" text-anchor="middle" fill="#333" font-size="16px" font-family="sans-serif">N</text>
       <text x="150" y="290" text-anchor="middle" fill="#333" font-size="16px" font-family="sans-serif">S</text>
       <text x="285" y="155" text-anchor="end" fill="#333" font-size="16px" font-family="sans-serif">E</text>
@@ -53,7 +47,7 @@
     <!-- Camera with GPS component -->
     <a-camera gps-new-camera="gpsMinDistance: 5"></a-camera>
     
-    <!-- Entity to hold the walked path (will be updated with a THREE.Line) -->
+    <!-- Entity to hold the walked path -->
     <a-entity id="walkedPath"></a-entity>
   </a-scene>
   
