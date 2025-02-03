@@ -8,7 +8,7 @@ body, html {
   background-color: #fafafa;
 }
 
-/* Overlay instructions style */
+/* Overlay instructions and device status */
 #overlay {
   position: fixed;
   top: 10px;
@@ -20,6 +20,17 @@ body, html {
   border-radius: 4px;
   font-size: 14px;
   line-height: 1.4;
+  max-width: 280px;
+}
+
+#overlay p {
+  margin: 0 0 8px 0;
+}
+
+/* Device status text styling */
+#device-status {
+  font-size: 13px;
+  color: #b3ffc7;
 }
 
 /* Position the minimap in the top-right corner */

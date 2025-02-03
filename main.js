@@ -4,6 +4,7 @@ window.onload = () => {
   const sceneEl = document.querySelector('a-scene');
   const walkedPathEl = document.getElementById('walkedPath');
   const minimapPolyline = document.getElementById('minimap-line');
+  const deviceStatusEl = document.getElementById('device-status');
 
   // Array to store AR world coordinates (THREE.Vector3) of our walked path
   const pathPoints = [];
@@ -18,7 +19,6 @@ window.onload = () => {
   function latLonToARCoords(lat, lon) {
     const deltaLat = lat - refLat;
     const deltaLon = lon - refLon;
-    // Convert degrees to radians and then to meters.
     const x = deltaLon * Math.PI / 180 * R * Math.cos(refLat * Math.PI / 180);
     // In AR.js, increasing latitude (north) is typically shown as moving forward (negative z)
     const z = -deltaLat * Math.PI / 180 * R;
@@ -59,10 +59,23 @@ window.onload = () => {
     minimapPolyline.setAttribute("points", pointsAttr.trim());
   }
   
+  // Update device status info in the overlay
+  function updateDeviceStatus(info) {
+    deviceStatusEl.textContent = info;
+  }
+  
+  // Check for basic sensor support
+  if (typeof window.DeviceOrientationEvent === 'undefined') {
+    updateDeviceStatus('Device Orientation API not supported!');
+  } else {
+    updateDeviceStatus('Device Orientation is supported. Awaiting data...');
+  }
+  
   // Listen for GPS updates from AR.js.
   cameraEl.addEventListener("gps-camera-update-position", (e) => {
     const { latitude, longitude } = e.detail.position;
-    console.log("GPS Update:", latitude, longitude);
+    // Update device status with GPS info.
+    updateDeviceStatus(`GPS: lat ${latitude.toFixed(5)}, lon ${longitude.toFixed(5)}`);
     
     // Set the reference coordinate on the first update.
     if (refLat === null || refLon === null) {
@@ -92,14 +105,15 @@ window.onload = () => {
   
   addGridHelper();
 
-  // Device orientation listener to adjust visibility of the AR path trail.
-  // When the device is tilted downward beyond a threshold (beta > 60°), show the trail.
+  // Update AR trail visibility based on device orientation.
   window.addEventListener("deviceorientation", (event) => {
-    // For debugging, log the beta angle.
-    console.log("Device orientation beta:", event.beta);
+    const beta = event.beta;
+    // Update device status with orientation info.
+    updateDeviceStatus(`GPS: ${deviceStatusEl.textContent.split(' | ')[0]} | Orientation (beta): ${beta ? beta.toFixed(1) : 'N/A'}`);
+
+    // Show the path if device is tilted downward more than 60°
     if (walkedPathEl.object3D) {
-      // If event.beta is available and the device is sufficiently tilted downwards, show the path.
-      if (event.beta !== null && event.beta > 60) {
+      if (beta !== null && beta > 60) {
         walkedPathEl.object3D.visible = true;
       } else {
         walkedPathEl.object3D.visible = false;

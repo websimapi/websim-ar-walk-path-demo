@@ -13,16 +13,19 @@
   <script src="https://unpkg.com/aframe-look-at-component@0.8.0/dist/aframe-look-at-component.min.js"></script>
 </head>
 <body>
-  <!-- Instructions Overlay -->
+  <!-- Overlay with instructions and device status -->
   <div id="overlay">
-    <p>Please ensure your device has location and orientation enabled.<br>
-    Look down to reveal your walked path in augmented reality.</p>
+    <p>
+      Please ensure your device has location and orientation enabled.<br>
+      Look down to reveal your walked path in augmented reality.
+    </p>
+    <div id="device-status">Initializing device sensors…</div>
   </div>
   
-  <!-- Minimap Container -->
+  <!-- Minimap Container (based on websim.ai mini map example) -->
   <div id="minimap">
     <svg id="minimap-svg" width="300" height="300" viewBox="0 0 300 300">
-      <!-- Background with a Google Maps-like color -->
+      <!-- Background resembling Google Maps light theme -->
       <defs>
         <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M20 0 L0 0 L0 20" fill="none" stroke="#ffffff" stroke-width="0.5"/>
@@ -30,9 +33,8 @@
       </defs>
       <rect x="0" y="0" width="300" height="300" fill="#e5e3df"></rect>
       <rect x="0" y="0" width="300" height="300" fill="url(#grid)"></rect>
-      <!-- Semi-transparent overlay to mimic map light theme -->
       <rect x="0" y="0" width="300" height="300" fill="rgba(255,255,255,0.6)"></rect>
-      <!-- Path polyline to show our walked path -->
+      <!-- Polyline to show the path trail -->
       <polyline id="minimap-line" fill="none" stroke="#0077ff" stroke-width="3"></polyline>
       <!-- Cardinal directions -->
       <text x="150" y="20" text-anchor="middle" fill="#333" font-size="16px" font-family="sans-serif">N</text>
