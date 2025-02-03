@@ -83,4 +83,14 @@ window.onload = () => {
       updateMinimap();
     }
   });
+
+  // Advanced: Add a THREE.GridHelper to visualize the ground when the phone looks down.
+  function addGridHelper() {
+    // Create a grid helper (size 200 units with 20 divisions)
+    const gridHelper = new THREE.GridHelper(200, 20, 0x888888, 0x444444);
+    gridHelper.position.y = 0.01; // Slight offset to avoid z-fighting with the ground
+    sceneEl.object3D.add(gridHelper);
+  }
+  
+  addGridHelper();
 };
